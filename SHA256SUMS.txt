@@ -1,1 +1,1 @@
-6e95771f84ac5eae0f1de6dc57a79019674e49829fe9325c2857634790e3a5a4  ShiftCare_Setup_0.21.3-beta.exe
+fbe4e1cc945b63fb8d1213e10b30582d9aed9734dd170357d47df38e59d0cbe9  ShiftCare_Setup_0.21.5.exe
