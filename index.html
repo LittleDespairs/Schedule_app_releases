@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShiftCare - скачать программу</title>
-  <meta name="description" content="Скачать актуальную версию ShiftCare для Windows.">
+  <title>ShiftEqua - скачать программу</title>
+  <meta name="description" content="Скачать опубликованную версию ShiftEqua для Windows.">
   <meta name="theme-color" content="#2563eb">
   <link rel="icon" href="/app-icon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -344,10 +344,10 @@
       <div class="hero">
         <div>
           <div class="brand">
-            <div class="logo" aria-hidden="true">SC</div>
+            <div class="logo" aria-hidden="true">SE</div>
             <div>
-              <h1 id="title">ShiftCare</h1>
-              <p data-i18n="subtitle">Windows · 0.21.5</p>
+              <h1 id="title">ShiftEqua</h1>
+              <p data-i18n="subtitle">Windows · RU / EN / HE</p>
             </div>
           </div>
 
@@ -355,6 +355,8 @@
             Локальное рабочее пространство расписаний для домов престарелых и команд ухода.
             Программа работает на компьютере, а облако используется для входа сотрудников и резервных данных.
           </p>
+
+          <p class="status-line" data-i18n="rebrand_notice">ShiftEqua — новое название ShiftCare.</p>
 
           <div class="actions">
             <a id="downloadLink" class="button button-primary button-disabled" data-i18n="download_loading" href="#" aria-disabled="true">
@@ -369,18 +371,18 @@
           </div>
 
           <div class="version">
-            <span data-i18n="version_label">Текущая версия:</span>
+            <span data-i18n="version_label">Опубликованная версия:</span>
             <strong id="versionValue" data-i18n="version_loading">проверяется</strong>
           </div>
           <div id="statusLine" class="status-line" data-i18n="status_loading">Получаю список релизов с GitHub.</div>
           <div id="demoStatusLine" class="status-line" data-i18n="demo_status_loading">Получаю демо релиз с GitHub.</div>
-          <p class="status-line" data-i18n="signing_notice">Версия 0.21.5 устанавливается вручную и не подписана Authenticode. Автоматическая установка обновлений и активация новых коммерческих офлайн-лицензий пока недоступны. Перед обновлением сохраните резервную копию.</p>
+          <p class="status-line" data-i18n="signing_notice">Версия 0.22.0 устанавливается вручную и не подписана Authenticode. Автоматическая установка обновлений пока недоступна. Перед обновлением сохраните резервную копию.</p>
         </div>
 
         <aside class="panel" aria-label="Installation">
           <h2 data-i18n="install_title">Установка</h2>
           <ol class="steps">
-            <li><span class="step-number">1</span><span data-i18n="step_1">Скачайте последний установщик ShiftCare для Windows.</span></li>
+            <li><span class="step-number">1</span><span data-i18n="step_1">Скачайте опубликованный установщик для Windows.</span></li>
             <li><span class="step-number">2</span><span id="installerStep" data-i18n="step_2_loading">После проверки версии запустите скачанный файл.</span></li>
             <li><span class="step-number">3</span><span data-i18n="step_3">После установки откройте приложение. Для облачного доступа войдите в приглашённую организацию.</span></li>
           </ol>
@@ -395,19 +397,26 @@
   </main>
 
   <script>
-    const RELEASES_API = "https://api.github.com/repos/LittleDespairs/Schedule_app_releases/releases?per_page=30";
-    const DEMO_RELEASES_API = "https://api.github.com/repos/LittleDespairs/ShiftCare-Demo-Beta/releases?per_page=30";
-    const INSTALLER_PATTERN = /^ShiftCare_Setup_(\d+)\.(\d+)\.(\d+)(?:[-_]([A-Za-z0-9.]+))?\.exe$/i;
-    const DEMO_INSTALLER_PATTERN = /^ShiftCare_Demo_Setup_(\d+)\.(\d+)\.(\d+)(?:[-_]([A-Za-z0-9.]+))?\.exe$/i;
+    const RELEASES_APIS = [
+      "https://api.github.com/repos/LittleDespairs/ShiftEqua-Releases/releases?per_page=30",
+      "https://api.github.com/repos/LittleDespairs/Schedule_app_releases/releases?per_page=30"
+    ];
+    const DEMO_RELEASES_APIS = [
+      "https://api.github.com/repos/LittleDespairs/ShiftEqua-Demo-Beta/releases?per_page=30",
+      "https://api.github.com/repos/LittleDespairs/ShiftCare-Demo-Beta/releases?per_page=30"
+    ];
+    const INSTALLER_PATTERN = /^(?:ShiftEqua|ShiftCare)_Setup_(\d+)\.(\d+)\.(\d+)(?:[-_]([A-Za-z0-9.]+))?\.exe$/i;
+    const DEMO_INSTALLER_PATTERN = /^(?:ShiftEqua|ShiftCare)_Demo_Setup_(\d+)\.(\d+)\.(\d+)(?:[-_]([A-Za-z0-9.]+))?\.exe$/i;
     let currentLang = "ru";
     let latestInstaller = null;
     let latestDemoInstaller = null;
 
     const translations = {
       ru: {
-        title: "ShiftCare - скачать программу",
-        description: "Скачать актуальную версию ShiftCare для Windows.",
-        subtitle: "Windows · 0.21.5",
+        title: "ShiftEqua - скачать программу",
+        description: "Скачать опубликованную версию ShiftEqua для Windows.",
+        subtitle: "Windows · RU / EN / HE",
+        rebrand_notice: "ShiftEqua — новое название ShiftCare.",
         lead: "Локальное рабочее пространство расписаний для домов престарелых и команд ухода. Программа работает на компьютере, а облако используется для входа сотрудников и резервных данных.",
         download_loading: "Проверяю актуальную версию...",
         download_ready: "Скачать последнюю версию",
@@ -415,7 +424,7 @@
         demo_download_ready: "Скачать демо версию",
         release_loading: "Релиз",
         release_ready: "Открыть релиз",
-        version_label: "Текущая версия:",
+        version_label: "Опубликованная версия:",
         version_loading: "проверяется",
         status_loading: "Получаю список релизов с GitHub.",
         status_ready: "Ссылка обновлена автоматически по последнему опубликованному установщику.",
@@ -423,9 +432,9 @@
         demo_status_loading: "Получаю демо релиз с GitHub.",
         demo_status_ready: "Демо версия ограничена для показа функционала и не предназначена для полноценного составления расписаний.",
         demo_status_error: "Демо установщик пока недоступен. Проверьте страницу позже.",
-        signing_notice: "Версия 0.21.5 устанавливается вручную и не подписана Authenticode. Автоматическая установка обновлений и активация новых коммерческих офлайн-лицензий пока недоступны. Перед обновлением сохраните резервную копию.",
+        signing_notice: "Версия 0.22.0 устанавливается вручную и не подписана Authenticode. Автоматическая установка обновлений пока недоступна. Перед обновлением сохраните резервную копию.",
         install_title: "Установка",
-        step_1: "Скачайте последний установщик ShiftCare для Windows.",
+        step_1: "Скачайте опубликованный установщик для Windows.",
         step_2_loading: "После проверки версии запустите скачанный файл.",
         step_2_ready: "Запустите файл <strong>{installer}</strong>.",
         step_3: "После установки откройте приложение. Для облачного доступа войдите в приглашённую организацию.",
@@ -434,9 +443,10 @@
         portal: "Портал сотрудников"
       },
       he: {
-        title: "ShiftCare - הורדת התוכנה",
-        description: "הורדת הגרסה העדכנית של ShiftCare ל-Windows.",
-        subtitle: "Windows · 0.21.5",
+        title: "ShiftEqua - הורדת התוכנה",
+        description: "הורדת הגרסה שפורסמה של ShiftEqua ל-Windows.",
+        subtitle: "Windows · RU / EN / HE",
+        rebrand_notice: "ShiftEqua הוא השם החדש של ShiftCare.",
         lead: "סביבת עבודה מקומית לסידורי עבודה בבתי אבות ובצוותי טיפול. התוכנה עובדת על המחשב, והענן משמש לכניסת עובדים ולגיבוי נתונים.",
         download_loading: "בודק את הגרסה העדכנית...",
         download_ready: "הורדת הגרסה האחרונה",
@@ -444,7 +454,7 @@
         demo_download_ready: "הורדת גרסת הדגמה",
         release_loading: "גרסה",
         release_ready: "פתיחת גרסה",
-        version_label: "גרסה נוכחית:",
+        version_label: "גרסה שפורסמה:",
         version_loading: "נבדקת",
         status_loading: "מקבל את רשימת הגרסאות מ-GitHub.",
         status_ready: "הקישור עודכן אוטומטית לפי קובץ ההתקנה האחרון שפורסם.",
@@ -452,9 +462,9 @@
         demo_status_loading: "מקבל את גרסת ההדגמה מ-GitHub.",
         demo_status_ready: "גרסת ההדגמה מוגבלת להצגת היכולות ואינה מיועדת לבניית סידורי עבודה מלאים.",
         demo_status_error: "קובץ ההתקנה של ההדגמה עדיין אינו זמין. בדוק שוב מאוחר יותר.",
-        signing_notice: "גרסה 0.21.5 מותקנת ידנית ואינה חתומה ב-Authenticode. התקנה אוטומטית של עדכונים והפעלת רישיונות מסחריים חדשים במצב לא מקוון אינן זמינות עדיין. שמרו גיבוי לפני העדכון.",
+        signing_notice: "גרסה 0.22.0 מותקנת ידנית ואינה חתומה ב-Authenticode. התקנה אוטומטית של עדכונים אינה זמינה עדיין. שמרו גיבוי לפני העדכון.",
         install_title: "התקנה",
-        step_1: "הורד את קובץ ההתקנה האחרון של ShiftCare ל-Windows.",
+        step_1: "הורד את קובץ ההתקנה שפורסם ל-Windows.",
         step_2_loading: "לאחר בדיקת הגרסה הפעל את הקובץ שהורד.",
         step_2_ready: "הפעל את הקובץ <strong>{installer}</strong>.",
         step_3: "לאחר ההתקנה פתחו את התוכנה. לגישה לענן, התחברו לארגון שאליו הוזמנתם.",
@@ -463,9 +473,10 @@
         portal: "פורטל עובדים"
       },
       en: {
-        title: "ShiftCare - download for Windows",
-        description: "Download the latest ShiftCare version for Windows.",
-        subtitle: "Windows · 0.21.5",
+        title: "ShiftEqua - download for Windows",
+        description: "Download the published ShiftEqua version for Windows.",
+        subtitle: "Windows · RU / EN / HE",
+        rebrand_notice: "ShiftEqua is the new name for ShiftCare.",
         lead: "A local scheduling workspace for nursing homes and care teams. The program runs on the computer, while the cloud is used for employee access and backup data.",
         download_loading: "Checking the latest version...",
         download_ready: "Download latest version",
@@ -473,7 +484,7 @@
         demo_download_ready: "Download demo version",
         release_loading: "Release",
         release_ready: "Open release",
-        version_label: "Current version:",
+        version_label: "Published version:",
         version_loading: "checking",
         status_loading: "Fetching releases from GitHub.",
         status_ready: "The link was updated automatically from the latest published installer.",
@@ -481,9 +492,9 @@
         demo_status_loading: "Fetching demo release from GitHub.",
         demo_status_ready: "The demo version is limited for feature walkthroughs and is not intended for production scheduling.",
         demo_status_error: "Demo installer is not available yet. Check this page again later.",
-        signing_notice: "This 0.21.5 release is installed manually and is not Authenticode-signed. Automatic update installation and activation of new commercial offline licenses are unavailable. Back up your data before updating.",
+        signing_notice: "Version 0.22.0 is installed manually and is not Authenticode-signed. Automatic update installation remains unavailable. Back up your data before updating.",
         install_title: "Installation",
-        step_1: "Download the latest ShiftCare installer for Windows.",
+        step_1: "Download the published installer for Windows.",
         step_2_loading: "After the version check, run the downloaded file.",
         step_2_ready: "Run <strong>{installer}</strong>.",
         step_3: "Open the app after installation. For cloud access, sign in to the organization that invited you.",
@@ -494,7 +505,7 @@
     };
 
     function preferredLanguage() {
-      const saved = localStorage.getItem("shiftcareDownloadLang");
+      const saved = localStorage.getItem("shiftequaDownloadLang") || localStorage.getItem("shiftcareDownloadLang");
       if (saved && translations[saved]) return saved;
       const browserLang = (navigator.language || "").toLowerCase();
       if (browserLang.startsWith("he")) return "he";
@@ -531,7 +542,8 @@
             publishedAt: release.published_at
           };
         }).filter(Boolean);
-      }).sort((a, b) => compareVersions(b.version, a.version))[0] || null;
+      }).sort((a, b) => compareVersions(b.version, a.version)
+        || Number(/^ShiftEqua_/i.test(b.assetName)) - Number(/^ShiftEqua_/i.test(a.assetName)))[0] || null;
     }
 
     function setDynamicText() {
@@ -584,7 +596,7 @@
         button.setAttribute("aria-pressed", button.dataset.lang === currentLang ? "true" : "false");
       });
       setDynamicText();
-      localStorage.setItem("shiftcareDownloadLang", currentLang);
+      localStorage.setItem("shiftequaDownloadLang", currentLang);
     }
 
     function enableDownload(installer) {
@@ -640,9 +652,21 @@
       return installer;
     }
 
+    async function loadReleaseFromApis(apiUrls, pattern) {
+      let lastError;
+      for (const apiUrl of apiUrls) {
+        try {
+          return await loadRelease(apiUrl, pattern);
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError;
+    }
+
     async function loadLatestRelease() {
       try {
-        enableDownload(await loadRelease(RELEASES_API, INSTALLER_PATTERN));
+        enableDownload(await loadReleaseFromApis(RELEASES_APIS, INSTALLER_PATTERN));
       } catch (error) {
         console.error(error);
         showReleaseError();
@@ -651,7 +675,7 @@
 
     async function loadLatestDemoRelease() {
       try {
-        enableDemoDownload(await loadRelease(DEMO_RELEASES_API, DEMO_INSTALLER_PATTERN));
+        enableDemoDownload(await loadReleaseFromApis(DEMO_RELEASES_APIS, DEMO_INSTALLER_PATTERN));
       } catch (error) {
         console.error(error);
         showDemoReleaseError();
